@@ -49,6 +49,11 @@
     (setq auto-revert-verbose nil)
     (add-hook 'org-mode-hook 'org-indent-mode)
     (add-hook 'org-mode-hook #'visual-line-mode)
+    
+    (defun read-the-law () 
+      "This function just opens up my laws file for me to look at"
+      (interactive)
+      (find-file "~/Organization/00_Books_And_Reference/Logic/rules-laws-and-isms.org"))
 
     ;; Helper for Claude Code to open files in the current perspective.
     ;; Called directly when used interactively in the GUI, or via the
