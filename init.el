@@ -27,11 +27,11 @@
     ;; Load my custom interactive functions
     (load (expand-file-name "lisp/greg-interactive-functions.el" user-emacs-directory))
 
-    ;; Run settings related to built in emacs UI elements
-    (load (expand-file-name "lisp/default-ui-components.el" user-emacs-directory))
-
     ;; Configure and install packages the are used on all OS's
     (load (expand-file-name "lisp/install-universal-packages.el" user-emacs-directory))
+
+    ;; Run settings related to built in emacs UI elements
+    (load (expand-file-name "lisp/default-ui-components.el" user-emacs-directory))
 
     ;; Load SSH agent env so Magit can authenticate over SSH
     ;; Reads ~/.ssh/agent.env (written by the bash_profile singleton)
