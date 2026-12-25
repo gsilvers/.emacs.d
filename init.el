@@ -169,10 +169,6 @@ things a Linux box can't be assumed to have: zsh and the Nerd Font."
     (setenv "PATH" (format "%s:%s" "/data/data/com.termux/files/usr/bin"
 			   (getenv "PATH")))
 
-    ;; Load my Android "launcher"
-    ;; Note this is not "load" as we're closer to extracting it as a package
-    (require 'android-app-launcher)
-
     ;; Android Specific Visuals
     (set-face-attribute 'default nil :family "Comic Mono" :height 160)
     (set-mobile-size)
