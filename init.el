@@ -33,6 +33,9 @@
     ;; Run settings related to built in emacs UI elements
     (load (expand-file-name "lisp/default-ui-components.el" user-emacs-directory))
 
+    ;; Org Specific Settings
+    (load (expand-file-name "lisp/org-mode-tweaks.el" user-emacs-directory))
+
     ;; Load SSH agent env so Magit can authenticate over SSH
     ;; Reads ~/.ssh/agent.env (written by the bash_profile singleton)
     (let ((agent-env (expand-file-name "~/.ssh/agent.env")))
