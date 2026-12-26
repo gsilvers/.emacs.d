@@ -38,6 +38,19 @@
 (modifier-bar-mode -1)          
 (menu-bar-set-tool-bar-position `bottom)
 
+;; Shorten words in menu bar
+;; On android there is limited space
+;; This let's me see most menus on a phone screen
+(define-key global-map [menu-bar options]
+  (cons "Opt" (lookup-key global-map [menu-bar options])))
+(define-key global-map [menu-bar buffer]
+	    (cons "Buf" (lookup-key global-map [menu-bar buffer])))
+
+(with-eval-after-load 'elisp-mode
+  (when-let* ((menu (lookup-key emacs-lisp-mode-map [menu-bar emacs-lisp])))
+    (define-key emacs-lisp-mode-map [menu-bar emacs-lisp]
+		(cons "Elisp" menu))))
+
 
 ;; Custom modeline. This mirrors the stock Emacs format but with two
 ;; Hides VC Mode and Minor Modes to save space
