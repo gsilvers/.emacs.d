@@ -36,6 +36,9 @@
     ;; Org Specific Settings
     (load (expand-file-name "lisp/org-mode-tweaks.el" user-emacs-directory))
 
+    ;; Blogging Setup
+    (load (expand-file-name "lisp/org-blog-publish.el" user-emacs-directory))
+
     ;; Load SSH agent env so Magit can authenticate over SSH
     ;; Reads ~/.ssh/agent.env (written by the bash_profile singleton)
     (let ((agent-env (expand-file-name "~/.ssh/agent.env")))
