@@ -17,24 +17,6 @@
 (require 'ox-html)
 (require 'org)
 
-;;; --- bootstrap htmlize (for source-code highlighting) ---------------------
-;; We keep a private package dir inside the repo (.build/elpa, gitignored) so
-;; the build does not depend on your interactive Emacs configuration and works
-;; the same in batch mode.  htmlize is only needed to colourise code blocks;
-;; if it can't be installed (e.g. offline) the site still builds, just with
-;; plainer code blocks.
-
-(require 'package)
-(setq package-user-dir
-      (expand-file-name ".build/elpa"
-                        (file-name-directory (or load-file-name buffer-file-name))))
-(setq package-archives
-      '(("gnu"    . "https://elpa.gnu.org/packages/")
-        ("nongnu" . "https://elpa.nongnu.org/nongnu/")))
-(package-initialize)
-(unless (package-installed-p 'htmlize)
-  (ignore-errors (package-refresh-contents))
-  (ignore-errors (package-install 'htmlize)))
 (require 'htmlize nil t)
 
 ;;; --- site constants -------------------------------------------------------
