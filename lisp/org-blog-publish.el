@@ -20,10 +20,8 @@
 (require 'htmlize nil t)
 
 ;;; --- site constants -------------------------------------------------------
-
-(defvar greg/site-dir
-  (file-name-directory (or load-file-name buffer-file-name))
-  "Absolute path to the repo root (where this file lives).")
+(defvar greg/site-dir (expand-file-name "~/src/me/")
+  "Absolute path to the blog repo.")
 
 ;; The site is a GitHub *project* page served under /me/, so every absolute
 ;; link needs this prefix.  Change both if you ever move to a root domain.
